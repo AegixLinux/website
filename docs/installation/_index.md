@@ -17,17 +17,17 @@ hardware you will need to disable Secure Boot first.
 Verify the download before you write it, so you know it arrived intact:
 
 ``` shell
-sha256sum aegix-20261119-x86_64.iso
+sha256sum aegix-20261212-x86_64.iso
 ```
 
 ``` shell
-215381de4f1879fdfc292961c2979981f4854c35bb546dfd862f1b30e8182351  aegix-20261119-x86_64.iso
+21a45a30fcb6784b61520d5146ed8375d752fc612f18131244d77803c8d57aec  aegix-20261212-x86_64.iso
 ```
 
 Then write it to a USB stick. On Linux:
 
 ``` shell
-sudo dd if=aegix-20261119-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=aegix-20261212-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
 Replace `/dev/sdX` with your USB device, and check it twice with `lsblk`:
