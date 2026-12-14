@@ -18,6 +18,6 @@ Aegix Linux comes with a program called arandr. It's a GUI for configuring exter
 arandr
 ```
 
-## `Ultra + F3`
+## `Super + F3`
 
-There's also a built-in keyboard shortcut: press `Ultra + F3` for the display menu. It can auto-detect your monitors, apply a saved layout, or save the current arrangement as a named profile (via `autorandr`) so docking and undocking just works next time.
+There's also a built-in keyboard shortcut: press `Super + F3` for the display menu. It can auto-detect your monitors, apply a saved layout, or save the current arrangement as a named profile (via `autorandr`) so docking and undocking just works next time.

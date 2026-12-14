@@ -17,7 +17,7 @@ You can choose to take a shot of whatever you select, the current window, or the
 
 ## View screenshots
 
-Open a terminal with `Ultra + Enter` and type `sxiv .` to view all the images in your home directory where screenshots are saved by default.
+Open a terminal with `Super + Enter` and type `sxiv .` to view all the images in your home directory where screenshots are saved by default.
 
 <!-- ## Automating saved screenshots to move to `~/ss` -->
 

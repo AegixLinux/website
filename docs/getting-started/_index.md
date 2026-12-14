@@ -13,11 +13,11 @@ weight: 25
 
 You've just installed Aegix Linux. Congratulations! Now what?
 
-Press `Ultra + F1` to read the built-in documentation of how to get around the system. 
+Press `Super + F1` to read the built-in documentation of how to get around the system. 
 
-You may be wondering where the `Ultra` key is on your keyboard. It's the same thing that is sometimes referred to as the `Super` key or the `Windows` key. It's usually the one with the Windows logo on it. However on the chromebooks we've tested, it's the `Search` key, with a magnifying glass image printed on it, by default. 
+`Super` is the key usually printed with a Windows logo; some keyboards label it Mod, Meta or Command. On the Chromebooks we've tested it's the `Search` key, with a magnifying glass on it. Caps Lock also works as `Super` on Aegix.
 
-When you cannot remember a keybinding, press `Ultra + M` (or click the `≡`
+When you cannot remember a keybinding, press `Super + M` (or click the `≡`
 at the top left of the bar) for a menu of the most useful actions: wifi,
 display settings, audio, screenshots, power, and more.
 

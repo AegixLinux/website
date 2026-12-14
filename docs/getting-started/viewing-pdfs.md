@@ -54,5 +54,5 @@ map g goto top
 ```
 
 Tim note:
-There are also some helpful tips you try out right inside zathura by pressing `Ultra + F1`.
-The command invoked by `Ultra + F1`: `groff -mom /usr/local/share/dwm/barbs.mom -Tpdf | zathura -` takes the barbs ministry of magic file invoked by groff, piped to zathura. Some fun functionality is outlined at the top of this document. My favorites being `s` to fit text to your window and `Ctrl + r` to invoke "reader mode" which inverts the colors.
+There are also some helpful tips you try out right inside zathura by pressing `Super + F1`.
+The command invoked by `Super + F1`: `groff -mom /usr/local/share/dwm/barbs.mom -Tpdf | zathura -` takes the barbs ministry of magic file invoked by groff, piped to zathura. Some fun functionality is outlined at the top of this document. My favorites being `s` to fit text to your window and `Ctrl + r` to invoke "reader mode" which inverts the colors.

@@ -12,6 +12,6 @@ weight: 200
 
 ## Launch a web browser
 
-Use `Ultra + w` to launch a web browser. 
+Use `Super + w` to launch a web browser. 
 
 This is user-configurable if you prefer a different browser than the default.

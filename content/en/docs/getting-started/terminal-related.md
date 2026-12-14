@@ -14,9 +14,9 @@ weight: 20
 
 ### Launching a terminal
 
-- `Ultra + Enter` to launch an instance of the Aegix build of the suckless terminal emulator `st`.
-- `Ultra + Shift + Enter` to toggle the drop-down terminal.
-- `Ultra + '` to toggle the drop-down calculator.
+- `Super + Enter` to launch an instance of the Aegix build of the suckless terminal emulator `st`.
+- `Super + Shift + Enter` to toggle the drop-down terminal.
+- `Super + '` to toggle the drop-down calculator.
     - This is just an instance of st running `bc` in interactive mode.
 
 ### Changing the terminal font size

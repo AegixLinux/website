@@ -26,5 +26,5 @@ saves it straight to `~/Pictures/Screenshots`.
 
 ## View screenshots
 
-Open a terminal with `Ultra + Enter` and run `sxiv ~/Pictures/Screenshots`
+Open a terminal with `Super + Enter` and run `sxiv ~/Pictures/Screenshots`
 to flip through what you have captured.

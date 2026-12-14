@@ -18,6 +18,6 @@ Aegix Linux comes with a program called arandr. It's a GUI for configuring exter
 arandr
 ```
 
-## `Ultra + F3`
+## `Super + F3`
 
-There's also a built-in keyboard shortcut for configuring external monitors. Invoke the script by pressing `Ultra + F3` to bring up some dmenu options for configuring external monitors.
+There's also a built-in keyboard shortcut for configuring external monitors. Invoke the script by pressing `Super + F3` to bring up some dmenu options for configuring external monitors.
