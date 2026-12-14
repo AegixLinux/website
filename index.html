@@ -751,6 +751,40 @@
     .dev-notes strong {
       color: var(--accent);
     }
+
+    /* Manual: numbered chapters in parts */
+    .part { margin-bottom: 14px; }
+    .part-title { font-size: 12.5px; font-weight: 700; color: var(--fg-muted); padding: 6px 16px 4px; }
+    .chap { display: flex; gap: 10px; align-items: baseline; padding: 5px 16px; color: var(--fg); text-decoration: none; font-size: 14.5px; border-left: 2px solid transparent; }
+    .chap .num { flex: none; width: 1.6em; text-align: right; color: var(--fg-muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+    a.chap:hover { background: var(--bg-tertiary); }
+    a.chap.active { border-left-color: var(--accent); background: var(--bg-tertiary); color: var(--link-hover); }
+    .chap.planned { color: var(--fg-muted); cursor: default; }
+    .chap.planned em { font-style: normal; font-size: 12px; border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+    .chapter-label { font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .pager a { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--fg); min-width: 0; }
+    .pager a:hover { border-color: var(--accent); }
+    .pager small { display: block; color: var(--fg-muted); font-size: 12.5px; margin-bottom: 2px; }
+    .pager-next { text-align: right; }
+    a.search-result-item { display: block; text-decoration: none; color: inherit; }
+    .gen .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 4px 32px; }
+    .gen table { width: 100%; border-collapse: collapse; }
+    .gen td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .gen td:first-child { white-space: nowrap; width: 1%; padding-right: 14px; }
+    .gen kbd { font-family: inherit; font-size: 13px; background: var(--bg-tertiary); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+    .gen tr.missing td { color: var(--fg-muted); }
+    .gen em { font-style: normal; font-size: 12.5px; color: var(--accent-red); }
+    .gen h2 small { color: var(--fg-muted); font-weight: 400; font-size: 14px; }
+    .cat-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 18px 0 4px; }
+    .cat-tools input { flex: 1 1 240px; font: inherit; font-size: 16px; padding: 9px 12px; min-height: 44px; background: var(--bg-secondary); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; }
+    .cat-tools input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    #cat-n { color: var(--fg-muted); font-size: 14px; }
+    .cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 28px; margin: 0; }
+    .cat div { padding: 8px 0; border-bottom: 1px solid var(--border); min-width: 0; }
+    .cat dt code { font-weight: 600; }
+    .cat dd { margin: 2px 0 0; color: var(--fg-muted); font-size: 15px; }
+    .src { font-size: 12px; color: var(--accent-green); }
   </style>
 </head>
 <body>
@@ -818,96 +852,78 @@
     let searchIndex = [];
 
     // ========================================
-    // Docs Structure
+    // The manual: numbered chapters in parts, one sidebar, like Omarchy's.
+    // Each chapter is [title, target]. Targets: a docs/ path, "gen:<slug>"
+    // for a page built from manual/data.json, "planned" for a chapter not
+    // written yet, or "link:<hash>" for another view of the site.
     // ========================================
-    const docsStructure = {
-      sections: [
-        {
-          title: "Overview",
-          path: "overview/_index.md",
-          weight: 10,
-          children: []
-        },
-        {
-          title: "Installation",
-          path: "installation/_index.md",
-          weight: 20,
-          children: [
-            { title: "Compatible Devices", path: "installation/compatible-devices.md" },
-            { title: "Customizing Packages", path: "installation/customizing-aegix-programs.md" },
-            { title: "Troubleshooting", path: "installation/install-failed.md" },
-            { title: "Multiple TTYs", path: "installation/multiple-ttys.md" }
-          ]
-        },
-        {
-          title: "Getting Started",
-          path: "getting-started/_index.md",
-          weight: 25,
-          children: [
-            { title: "Adjust Volume", path: "getting-started/adjust-volume.md" },
-            { title: "Change Hostname", path: "getting-started/change-hostname-and-username.md" },
-            { title: "Connect WiFi", path: "getting-started/connect-wifi.md" },
-            { title: "External Keyboards", path: "getting-started/external-keyboards.md" },
-            { title: "Launch Browser", path: "getting-started/launch-web-browser.md" },
-            { title: "Screen Brightness", path: "getting-started/screen-brightness.md" },
-            { title: "Screenshots", path: "getting-started/screenshots.md" },
-            { title: "Terminal Tips", path: "getting-started/terminal-related.md" },
-            { title: "Viewing Images", path: "getting-started/viewing-images.md" },
-            { title: "Viewing PDFs", path: "getting-started/viewing-pdfs.md" }
-          ]
-        },
-        {
-          title: "Configuration",
-          path: "configuration/_index.md",
-          weight: 35,
-          children: [
-            { title: "Desktop Background", path: "configuration/change-desktop-background-image.md" },
-            { title: "External Monitors", path: "configuration/external-monitors.md" }
-          ]
-        },
-        {
-          title: "Maintenance",
-          path: "maintenance/_index.md",
-          weight: 30,
-          children: [
-            { title: "Managing Trash", path: "maintenance/managing-trash.md" },
-            { title: "System Snapshots", path: "maintenance/automate-system-snapshots.md" },
-            { title: "DNS Fix", path: "maintenance/dns-resolution-fix.md" }
-          ]
-        },
-        {
-          title: "Privacy",
-          path: "privacy/_index.md",
-          weight: 20,
-          children: [
-            { title: "GPG Setup", path: "privacy/gpg.md" },
-            { title: "Pass Manager", path: "privacy/pass.md" },
-            { title: "Password Generation", path: "privacy/passgen.md" },
-            { title: "Cyphertext Alcove", path: "privacy/cyphertext-alcove.md" }
-          ]
-        },
-        {
-          title: "Tutorials",
-          path: "tutorials/_index.md",
-          weight: 40,
-          children: [
-            { title: "AnyConnect VPN", path: "tutorials/anyconnect-vpn.md" },
-            { title: "Bluetooth", path: "tutorials/bluetooth.md" },
-            { title: "IPv6 Setup", path: "tutorials/ipvsix.md" },
-            { title: "SSH", path: "tutorials/ssh.md" }
-          ]
-        },
-        {
-          title: "Philosophy",
-          path: "philosphical/_index.md",
-          weight: 100,
-          children: [
-            { title: "Chromebook", path: "philosphical/chromebook.md" },
-            { title: "Corporate Agenda", path: "philosphical/corporate-agenda.md" }
-          ]
-        }
-      ]
-    };
+    const MANUAL = [
+      { part: "Start", ch: [
+        ["Welcome", "overview/_index.md"],
+        ["Installing Aegix", "installation/_index.md"],
+        ["Compatible devices", "installation/compatible-devices.md"],
+        ["First steps", "getting-started/_index.md"],
+        ["Hotkeys", "gen:hotkeys"],
+        ["Coming from Mac or Windows", "planned"]
+      ]},
+      { part: "Daily use", ch: [
+        ["Wi-Fi", "getting-started/connect-wifi.md"],
+        ["Volume and audio", "getting-started/adjust-volume.md"],
+        ["Screen brightness", "getting-started/screen-brightness.md"],
+        ["External keyboards", "getting-started/external-keyboards.md"],
+        ["External monitors", "configuration/external-monitors.md"],
+        ["Screenshots", "getting-started/screenshots.md"],
+        ["The terminal", "getting-started/terminal-related.md"],
+        ["The web browser", "getting-started/launch-web-browser.md"],
+        ["Viewing images", "getting-started/viewing-images.md"],
+        ["Viewing PDFs", "getting-started/viewing-pdfs.md"],
+        ["Desktop background", "configuration/change-desktop-background-image.md"],
+        ["The status bar", "planned"]
+      ]},
+      { part: "Reference", ch: [
+        ["Programs", "gen:programs"],
+        ["Scripts", "gen:scripts"]
+      ]},
+      { part: "System", ch: [
+        ["Kernels and the LTS fallback", "system/lts-kernel.md"],
+        ["Choosing your programs", "installation/customizing-aegix-programs.md"],
+        ["Hostname and username", "getting-started/change-hostname-and-username.md"],
+        ["Multiple TTYs", "installation/multiple-ttys.md"],
+        ["System snapshots", "maintenance/automate-system-snapshots.md"],
+        ["Managing trash", "maintenance/managing-trash.md"],
+        ["DNS fix", "maintenance/dns-resolution-fix.md"],
+        ["Bluetooth", "tutorials/bluetooth.md"],
+        ["SSH", "tutorials/ssh.md"],
+        ["IPv6", "tutorials/ipvsix.md"],
+        ["VPN", "tutorials/anyconnect-vpn.md"]
+      ]},
+      { part: "Privacy", ch: [
+        ["GPG", "privacy/gpg.md"],
+        ["Passwords with pass", "privacy/pass.md"],
+        ["Generating passwords", "privacy/passgen.md"],
+        ["CypherText Alcove", "privacy/cyphertext-alcove.md"]
+      ]},
+      { part: "Help", ch: [
+        ["When an install fails", "installation/install-failed.md"],
+        ["Recovering a system that won't boot", "planned"],
+        ["Releases and changelog", "link:#/releases"]
+      ]},
+      { part: "Why Aegix", ch: [
+        ["Chromebooks", "philosphical/chromebook.md"],
+        ["The corporate agenda", "philosphical/corporate-agenda.md"]
+      ]}
+    ];
+    // Flatten into numbered chapters; key is the docs path or gen slug.
+    const CHAPTERS = [];
+    MANUAL.forEach(({ part, ch }) => ch.forEach(([title, target]) => {
+      const c = { n: CHAPTERS.length + 1, part, title, target };
+      if (target.startsWith("gen:")) { c.key = target.slice(4); c.href = "#/manual/" + c.key; }
+      else if (target.startsWith("link:")) { c.key = target.slice(5); c.href = target.slice(5); }
+      else if (target !== "planned") { c.key = target; c.href = "#/docs/" + target; }
+      CHAPTERS.push(c);
+    }));
+    const READABLE = CHAPTERS.filter(c => c.href && !c.target.startsWith("link:"));
+    const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
     // ========================================
     // Initialize
@@ -925,75 +941,30 @@
     // ========================================
     function renderNavigation() {
       const nav = document.getElementById('sidebarNav');
-      let html = '';
-
-      docsStructure.sections.sort((a, b) => a.weight - b.weight);
-
-      for (const section of docsStructure.sections) {
-        const hasChildren = section.children && section.children.length > 0;
-        const sectionId = section.path.replace(/[\/\.]/g, '-');
-
-        html += `<div class="nav-section" id="section-${sectionId}">`;
-        html += `<div class="nav-section-title" onclick="toggleSection('${sectionId}', '${section.path}')">`;
-        html += `<span>${section.title}</span>`;
-        if (hasChildren) {
-          html += `<span class="nav-arrow">&#9654;</span>`;
-        }
-        html += `</div>`;
-
-        if (hasChildren) {
-          html += `<div class="nav-children">`;
-          for (const child of section.children) {
-            html += `<a href="#/docs/${child.path}" class="nav-item" data-path="${child.path}">${child.title}</a>`;
-          }
-          html += `</div>`;
-        }
-        html += `</div>`;
-      }
-
-      html += `<div class="nav-section">`;
-      html += `<a href="#/releases" class="nav-section-title" style="display: block; text-decoration: none; color: inherit;"><span>Releases</span></a>`;
-      html += `</div>`;
-
-      nav.innerHTML = html;
+      nav.innerHTML = MANUAL.map(({ part }) => {
+        const items = CHAPTERS.filter(c => c.part === part).map(c => c.href
+          ? `<a href="${c.href}" class="chap" data-key="${esc(c.key)}"><span class="num">${c.n}</span><span>${esc(c.title)}</span></a>`
+          : `<span class="chap planned" title="Planned chapter"><span class="num">${c.n}</span><span>${esc(c.title)} <em>planned</em></span></span>`).join('');
+        return `<div class="part"><div class="part-title">${esc(part)}</div>${items}</div>`;
+      }).join('');
     }
 
-    function toggleSection(sectionId, path) {
-      const section = document.getElementById(`section-${sectionId}`);
-      const hasChildren = section.querySelector('.nav-children');
-
-      if (hasChildren) {
-        section.classList.toggle('expanded');
-      } else {
-        window.location.hash = `/docs/${path}`;
-      }
+    function updateActiveNav(key) {
+      document.querySelectorAll('.chap').forEach(a => a.classList.toggle('active', !!key && a.dataset.key === key));
+      const cur = document.querySelector('.chap.active');
+      if (cur) cur.scrollIntoView({ block: 'nearest' });
     }
 
-    function updateActiveNav(currentPath) {
-      document.querySelectorAll('.nav-item').forEach(item => {
-        item.classList.remove('active');
-        if (item.dataset.path === currentPath) {
-          item.classList.add('active');
-          // Expand parent section
-          const section = item.closest('.nav-section');
-          if (section) section.classList.add('expanded');
-        }
-      });
-
-      document.querySelectorAll('.nav-section-title').forEach(title => {
-        title.classList.remove('active');
-      });
-
-      // Check if current path matches a section index
-      for (const section of docsStructure.sections) {
-        if (section.path === currentPath) {
-          const sectionId = section.path.replace(/[\/\.]/g, '-');
-          const sectionEl = document.getElementById(`section-${sectionId}`);
-          if (sectionEl) {
-            sectionEl.querySelector('.nav-section-title').classList.add('active');
-          }
-        }
-      }
+    // Chapter label and previous / next links for a chapter key.
+    function chapterFrame(key) {
+      const i = READABLE.findIndex(c => c.key === key);
+      if (i < 0) return { label: '', pager: '' };
+      const c = READABLE[i], prev = READABLE[i - 1], next = READABLE[i + 1];
+      const link = (x, dir) => x ? `<a class="pager-${dir}" href="${x.href}"><small>${dir === 'prev' ? 'Previous' : 'Next'}</small>${x.n}. ${esc(x.title)}</a>` : '<span></span>';
+      return {
+        label: `<div class="chapter-label">Chapter ${c.n} &middot; ${esc(c.part)}</div>`,
+        pager: `<nav class="pager">${link(prev, 'prev')}${link(next, 'next')}</nav>`
+      };
     }
 
     // ========================================
@@ -1008,6 +979,8 @@
       } else if (hash.startsWith('#/docs/')) {
         const docPath = hash.replace('#/docs/', '');
         renderDoc(main, docPath);
+      } else if (hash.startsWith('#/manual/')) {
+        renderGenerated(main, hash.replace('#/manual/', ''));
       } else if (hash === '#/releases') {
         renderReleases(main);
       } else {
@@ -1040,6 +1013,7 @@
             </p>
             <div class="hero-buttons">
               <a href="https://github.com/AegixLinux/aegixlinux/releases/latest" class="btn btn-primary">Download the ISO</a>
+              <a href="#/docs/overview/_index.md" class="btn btn-secondary">Read the manual</a>
               <a href="#/docs/installation/_index.md" class="btn btn-secondary">Installation Guide</a>
               <a href="https://github.com/AegixLinux" target="_blank" class="btn btn-secondary">GitHub</a>
               <a href="#/releases" class="btn btn-secondary">Change Log</a>
@@ -1173,15 +1147,20 @@
         // Get title from first heading or path
         const titleMatch = content.match(/^#\s+(.+)$/m) || content.match(/^##\s+(.+)$/m);
         const title = titleMatch ? titleMatch[1] : docPath.split('/').pop().replace(/\.md$/, '');
+        const frame = chapterFrame(docPath);
+        const chapter = CHAPTERS.find(c => c.key === docPath);
+        const pageTitle = chapter ? esc(chapter.title) : title;
 
         container.innerHTML = `
           <div class="doc-content">
             <div class="doc-header">
-              <h1>${title}</h1>
+              ${frame.label}
+              <h1>${pageTitle}</h1>
             </div>
             <div class="doc-body">
               ${html}
             </div>
+            ${frame.pager}
           </div>
         `;
 
@@ -1386,65 +1365,116 @@
     // Search
     // ========================================
     function buildSearchIndex() {
-      searchIndex = [];
+      searchIndex = READABLE.map(c => ({ ...c, text: '' }));
+    }
 
-      for (const section of docsStructure.sections) {
-        searchIndex.push({
-          title: section.title,
-          path: section.path,
-          section: section.title
-        });
-
-        for (const child of section.children || []) {
-          searchIndex.push({
-            title: child.title,
-            path: child.path,
-            section: section.title
-          });
-        }
-      }
+    let searchLoaded = null;
+    function loadSearchText() {
+      if (!searchLoaded) searchLoaded = Promise.all(searchIndex.map(async item => {
+        try {
+          if (item.target.startsWith('gen:')) {
+            const d = await manualData();
+            item.text = JSON.stringify(item.key === 'hotkeys' ? d.hotkeys : item.key === 'programs' ? d.programs : d.scripts).toLowerCase();
+          } else {
+            const r = await fetch(`docs/${item.key}`);
+            if (r.ok) item.text = stripFrontMatter(await r.text()).toLowerCase();
+          }
+        } catch (e) { /* a page that fails to load is still found by title */ }
+      }));
+      return searchLoaded;
     }
 
     function setupSearch() {
       const input = document.getElementById('searchInput');
       const results = document.getElementById('searchResults');
+      input.placeholder = 'Search the manual';
 
-      input.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase().trim();
-
-        if (!query) {
-          results.classList.remove('show');
-          return;
-        }
-
-        const matches = searchIndex.filter(item =>
-          item.title.toLowerCase().includes(query) ||
-          item.section.toLowerCase().includes(query)
-        );
-
-        if (matches.length === 0) {
-          results.innerHTML = '<div class="search-result-item"><span class="search-result-title">No results found</span></div>';
-        } else {
-          results.innerHTML = matches.slice(0, 10).map(item => `
-            <div class="search-result-item" onclick="navigateToDoc('${item.path}')">
-              <div class="search-result-title">${item.title}</div>
-              <div class="search-result-path">${item.section}</div>
-            </div>
-          `).join('');
-        }
-
+      const run = async () => {
+        const q = input.value.toLowerCase().trim();
+        if (!q) { results.classList.remove('show'); return; }
+        await loadSearchText();
+        if (input.value.toLowerCase().trim() !== q) return;
+        const hits = searchIndex
+          .map(c => ({ c, score: c.title.toLowerCase().includes(q) ? 2 : c.text.includes(q) ? 1 : 0 }))
+          .filter(h => h.score).sort((a, b) => b.score - a.score || a.c.n - b.c.n).slice(0, 10);
+        results.innerHTML = hits.length ? hits.map(({ c }) => {
+          let snip = '';
+          const at = c.text.indexOf(q);
+          if (at >= 0) snip = c.text.slice(Math.max(0, at - 30), at + q.length + 40).replace(/[#*`\[\]\(\)"{}]/g, ' ').replace(/\s+/g, ' ').trim();
+          return `<a class="search-result-item" href="${c.href}"><div class="search-result-title">${c.n}. ${esc(c.title)}</div><div class="search-result-path">${esc(snip || c.part)}</div></a>`;
+        }).join('') : '<div class="search-result-item"><span class="search-result-title">No results found</span></div>';
         results.classList.add('show');
-      });
+      };
 
-      input.addEventListener('blur', () => {
-        setTimeout(() => results.classList.remove('show'), 200);
-      });
+      input.addEventListener('input', run);
+      input.addEventListener('focus', () => { loadSearchText(); if (input.value.trim()) results.classList.add('show'); });
+      input.addEventListener('blur', () => setTimeout(() => results.classList.remove('show'), 200));
+      results.addEventListener('click', () => { input.value = ''; results.classList.remove('show'); });
+    }
 
-      input.addEventListener('focus', () => {
-        if (input.value.trim()) {
-          results.classList.add('show');
+    // Generated chapters: built from manual/data.json, which
+    // tools/build-manual-data.py writes from the AEGIX monorepo.
+    let manualDataPromise = null;
+    function manualData() {
+      if (!manualDataPromise) manualDataPromise = fetch('manual/data.json').then(r => { if (!r.ok) throw new Error('data'); return r.json(); });
+      return manualDataPromise;
+    }
+
+    const GEN = {
+      hotkeys: {
+        title: 'Hotkeys',
+        intro: `<p>Everything in Aegix starts from <kbd>Super</kbd>, the key usually printed with a Windows logo. Caps Lock works as Super too (and as Escape when tapped on its own), so the whole desktop runs from the home row.</p><p>The bindings live in <code>~/.local/src/dwm/config.h</code>. Change one, then run <code>sudo make install</code> in that folder and restart dwm from the system menu. Rows marked <em>not installed</em> launch a program a fresh install does not include yet.</p>`,
+        render: d => {
+          const kb = k => k.split(/( \/ | to |\+)/).map(t => t === '+' ? '+' : (t === ' / ' || t === ' to ') ? t : `<kbd>${esc(t)}</kbd>`).join('');
+          return `<div class="keys">${d.hotkeys.map(([h, rows]) => `<section><h2>${esc(h)}</h2><table><tbody>${rows.map(r => `<tr${r[2] ? ' class="missing"' : ''}><td>${kb(r[0])}</td><td>${esc(r[1])}${r[2] ? ' <em>not installed</em>' : ''}</td></tr>`).join('')}</tbody></table></section>`).join('')}</div>`;
         }
-      });
+      },
+      programs: {
+        title: 'Programs',
+        intro: `<p>Everything the installer adds after the base system, from <code>aegix-programs.csv</code>. Most come from the Artix and Arch repositories; some from the AUR, and the suckless tools and Aegix's own tools are built from source. To change the list for future installs, see <a href="#/docs/installation/customizing-aegix-programs.md">Choosing your programs</a>.</p>`,
+        render: d => catalogue('programs', d.programs, d.pcats, true)
+      },
+      scripts: {
+        title: 'Scripts',
+        intro: `<p>Short shell scripts in <code>~/.local/bin</code>, shipped in every new user's home folder. Most are bound to a hotkey, a menu or a status bar block. They are yours: open one, read it, change it.</p>`,
+        render: d => catalogue('scripts', d.scripts, d.scats, false)
+      }
+    };
+
+    function catalogue(kind, items, cats, showSource) {
+      return `<div class="cat-tools"><input type="search" id="cat-q" placeholder="Filter ${kind}" aria-label="Filter ${kind}"><span id="cat-n"></span></div><div id="cat-list"></div>`;
+    }
+
+    function drawCatalogue(kind, items, cats, showSource) {
+      const q = document.getElementById('cat-q'), list = document.getElementById('cat-list'), n = document.getElementById('cat-n');
+      const draw = () => {
+        const s = q.value.toLowerCase().trim();
+        const hit = items.filter(i => !s || (i.n + ' ' + i.d + ' ' + i.c).toLowerCase().includes(s));
+        n.textContent = `${hit.length} of ${items.length}`;
+        list.innerHTML = hit.length ? cats.filter(k => hit.some(i => i.c === k)).map(k => {
+          const g = hit.filter(i => i.c === k);
+          return `<section><h2>${esc(k)} <small>${g.length}</small></h2><dl class="cat">${g.map(i => `<div><dt><code>${esc(i.n)}</code>${showSource && i.s !== 'repo' ? ` <span class="src">${esc(i.s === 'source' ? 'built from source' : i.s)}</span>` : ''}</dt><dd>${esc(i.d)}</dd></div>`).join('')}</dl></section>`;
+        }).join('') : '<p>Nothing matches.</p>';
+      };
+      q.addEventListener('input', draw);
+      draw();
+    }
+
+    async function renderGenerated(container, slug) {
+      const g = GEN[slug];
+      if (!g) { renderLanding(container); return; }
+      container.innerHTML = '<div class="loading">Loading...</div>';
+      try {
+        const d = await manualData();
+        const frame = chapterFrame(slug);
+        container.innerHTML = `<div class="doc-content"><div class="doc-header">${frame.label}<h1>${g.title}</h1></div><div class="doc-body gen">${g.intro}${g.render(d)}</div>${frame.pager}</div>`;
+        if (slug === 'programs') drawCatalogue('programs', d.programs, d.pcats, true);
+        if (slug === 'scripts') drawCatalogue('scripts', d.scripts, d.scats, false);
+        updateActiveNav(slug);
+        window.scrollTo(0, 0);
+      } catch (e) {
+        container.innerHTML = '<div class="doc-content"><div class="doc-header"><h1>Could not load this chapter</h1></div><div class="doc-body"><p><a href="#/">Return to home</a></p></div></div>';
+      }
     }
 
     function navigateToDoc(path) {
