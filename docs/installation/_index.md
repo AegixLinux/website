@@ -41,26 +41,28 @@ Once you've created the bootable USB, you'll need to boot from it. This will var
 
 ## Install Aegix Linux
 
-### Connect to the internet
+### Start the installer
 
-Ethernet works with no setup. For wifi, run `nmtui`, pick your network, and
-enter the password. Confirm you are really online before continuing:
-
-``` shell
-ping -c1 8.8.8.8
-```
-
-The installer downloads the base system and the desktop packages while it
-runs, so a working connection is required.
-
-### Run the installer
-
-The Aegix live session logs you in automatically and prints a short menu. The
-installer is already on the ISO, so just run:
+The Aegix live session logs you in automatically and shows a Welcome box.
+Press Enter on **Start**. If you chose **Command line** instead, start the
+installer any time with:
 
 ``` shell
 sh install.sh
 ```
+
+### Keyboard and internet
+
+The installer first asks for your keyboard layout and lets you test a few
+keys, so your passwords are typed the way you expect.
+
+A network cable works with no setup. Without one, the installer lists the
+Wi-Fi networks it can see: pick yours and type its password. The installed
+system remembers that network, so it is online the first time it starts. A
+company network that asks for a username needs `nmtui` instead.
+
+The installer downloads the base system and the desktop packages while it
+runs, so a working connection is required.
 
 There is a copy of these instructions at `/root/README.md` on the live system,
 in case the welcome text scrolls away.
