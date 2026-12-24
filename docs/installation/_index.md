@@ -77,12 +77,16 @@ The installer then asks, one screen at a time:
 2. **Your username.**
 3. **One password** for logging in, for admin tasks, and to unlock your
    encrypted disk each time the computer starts. Aegix always encrypts the
-   disk. You can choose separate passwords from the review screen.
+   disk. You can choose separate passwords under **Change something**.
 4. **A name for the computer** and your **time zone**.
 
-A review screen shows every choice, and you can change any of them. Nothing is
-erased until you choose **Erase and install** there, and the last question
-names the disk once more.
+A summary screen then shows every choice, with two buttons: **Install** and
+**Change something**. Nothing is erased until you confirm **Erase and
+install**, and that last question names the disk once more.
+
+After the disk password, a new Aegix opens your desktop by itself; the disk
+password is what protects the computer. If you would rather log in as well,
+choose **Change something**, then "What happens when the computer starts".
 
 Everything on the disk you choose is erased. Back up anything you want to keep
 before you start. The Aegix Linux Project is not responsible for any data
@@ -99,5 +103,4 @@ works. If a step fails, a box says which one, and the details are in
 
 The last screen says "Aegix Linux is installed!". Press Enter and the computer
 turns off. When it is fully off, unplug the USB stick, then turn the computer
-back on. It asks for your disk password first, then you log in with your
-username.
+back on. It asks for your disk password, then your desktop opens.
