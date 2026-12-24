@@ -17,17 +17,17 @@ hardware you will need to disable Secure Boot first.
 Verify the download before you write it, so you know it arrived intact:
 
 ``` shell
-sha256sum aegix-20261212-x86_64.iso
+sha256sum aegix-20261223-x86_64.iso
 ```
 
 ``` shell
-21a45a30fcb6784b61520d5146ed8375d752fc612f18131244d77803c8d57aec  aegix-20261212-x86_64.iso
+c62eff132f06f150f8904195c63b1050b36c19aef6a3145d67356ccd38618919  aegix-20261223-x86_64.iso
 ```
 
 Then write it to a USB stick. On Linux:
 
 ``` shell
-sudo dd if=aegix-20261212-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=aegix-20261223-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
 Replace `/dev/sdX` with your USB device, and check it twice with `lsblk`:
@@ -41,33 +41,63 @@ Once you've created the bootable USB, you'll need to boot from it. This will var
 
 ## Install Aegix Linux
 
-### Connect to the internet
+### Start the installer
 
-Ethernet works with no setup. For wifi, run `nmtui`, pick your network, and
-enter the password. Confirm you are really online before continuing:
-
-``` shell
-ping -c1 8.8.8.8
-```
-
-The installer downloads the base system and the desktop packages while it
-runs, so a working connection is required.
-
-### Run the installer
-
-The Aegix live session logs you in automatically and prints a short menu. The
-installer is already on the ISO, so just run:
+The Aegix live session logs you in automatically and shows a Welcome box.
+Press Enter on **Start**. If you chose **Command line** instead, start the
+installer any time with:
 
 ``` shell
 sh install.sh
 ```
 
+### Keyboard and internet
+
+The installer first asks for your keyboard layout and lets you test a few
+keys, so your passwords are typed the way you expect.
+
+A network cable works with no setup. Without one, the installer lists the
+Wi-Fi networks it can see: pick yours and type its password. The installed
+system remembers that network, so it is online the first time it starts. A
+company network that asks for a username needs `nmtui` instead.
+
+The installer downloads the base system and the desktop packages while it
+runs, so a working connection is required.
+
 There is a copy of these instructions at `/root/README.md` on the live system,
 in case the welcome text scrolls away.
 
-### Follow the prompts
+### Your choices
 
-The installer script will walk you through the installation process.
+The installer then asks, one screen at a time:
 
-Be sure to select the right disk / block device to install to. If you're not sure which one to select, you can use `lsblk` to list the block devices and their sizes. Selecting the wrong block device could result in data loss. You have been warned. Act accordingly. The Aegix Linux Project is not responsible for any data loss. Be sure to back up your data before installing Aegix Linux.
+1. **Where to install.** Pick the disk from a list that says what each one is
+   and what is on it, for example "Internal drive, 512 GB, has Windows on it".
+   The USB stick you started from is never offered.
+2. **Your username.**
+3. **One password** for logging in, for admin tasks, and to unlock your
+   encrypted disk each time the computer starts. Aegix always encrypts the
+   disk. You can choose separate passwords from the review screen.
+4. **A name for the computer** and your **time zone**.
 
+A review screen shows every choice, and you can change any of them. Nothing is
+erased until you choose **Erase and install** there, and the last question
+names the disk once more.
+
+Everything on the disk you choose is erased. Back up anything you want to keep
+before you start. The Aegix Linux Project is not responsible for any data
+loss.
+
+### While it installs
+
+The screen shows which of four steps is running. The last step, setting up
+your desktop, is the longest; it shows tips for your first day while it
+works. If a step fails, a box says which one, and the details are in
+`/root/aegix-install.log`.
+
+### When it finishes
+
+The last screen says "Aegix Linux is installed!". Press Enter and the computer
+turns off. When it is fully off, unplug the USB stick, then turn the computer
+back on. It asks for your disk password first, then you log in with your
+username.
