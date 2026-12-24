@@ -67,9 +67,37 @@ runs, so a working connection is required.
 There is a copy of these instructions at `/root/README.md` on the live system,
 in case the welcome text scrolls away.
 
-### Follow the prompts
+### Your choices
 
-The installer script will walk you through the installation process.
+The installer then asks, one screen at a time:
 
-Be sure to select the right disk / block device to install to. If you're not sure which one to select, you can use `lsblk` to list the block devices and their sizes. Selecting the wrong block device could result in data loss. You have been warned. Act accordingly. The Aegix Linux Project is not responsible for any data loss. Be sure to back up your data before installing Aegix Linux.
+1. **Where to install.** Pick the disk from a list that says what each one is
+   and what is on it, for example "Internal drive, 512 GB, has Windows on it".
+   The USB stick you started from is never offered.
+2. **Your username.**
+3. **One password** for logging in, for admin tasks, and to unlock your
+   encrypted disk each time the computer starts. Aegix always encrypts the
+   disk. You can choose separate passwords from the review screen.
+4. **A name for the computer** and your **time zone**.
 
+A review screen shows every choice, and you can change any of them. Nothing is
+erased until you choose **Erase and install** there, and the last question
+names the disk once more.
+
+Everything on the disk you choose is erased. Back up anything you want to keep
+before you start. The Aegix Linux Project is not responsible for any data
+loss.
+
+### While it installs
+
+The screen shows which of four steps is running. The last step, setting up
+your desktop, is the longest; it shows tips for your first day while it
+works. If a step fails, a box says which one, and the details are in
+`/root/aegix-install.log`.
+
+### When it finishes
+
+The last screen says "Aegix Linux is installed!". Press Enter and the computer
+turns off. When it is fully off, unplug the USB stick, then turn the computer
+back on. It asks for your disk password first, then you log in with your
+username.
