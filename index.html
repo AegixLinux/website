@@ -1284,12 +1284,26 @@
       const codeBlocks = [];
       let codeIndex = 0;
 
-      html = html.replace(/```(\w*)\n?([\s\S]*?)```/g, (match, lang, code) => {
+      html = html.replace(/```[ \t]*(\w*)[ \t]*\n?([\s\S]*?)```/g, (match, lang, code) => {
         const placeholder = `\n<!--CODE_BLOCK_${codeIndex}-->\n`;
         codeBlocks.push({ index: codeIndex, lang, code: code.trim() });
         codeIndex++;
         return placeholder;
       });
+
+      // A line that simply continues the one above belongs to it. Join them, or
+      // wrapped list items and bold text fall apart below.
+      const startsBlock = /^\s*(#{1,6} |[*-] |\d+\. |>|<|\||!\[)/;
+      html = html.split('\n').reduce((out, line) => {
+        const prev = out[out.length - 1];
+        if (prev && prev.trim() && line.trim() && !startsBlock.test(line)
+            && !/^\s*(#{1,6} |<|\|)/.test(prev) && !/ {2}$/.test(prev)) {
+          out[out.length - 1] = prev + ' ' + line.trim();
+        } else {
+          out.push(line);
+        }
+        return out;
+      }, []).join('\n');
 
       // Inline code (but not inside code block placeholders)
       html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -1329,7 +1343,8 @@
       html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
 
       // Ordered lists
-      html = html.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
+      html = html.replace(/^(\d+)\.\s+(.+)$/gm, '<li value="$1">$2</li>');
+      html = html.replace(/(<li value="\d+">.*<\/li>\n?)+/g, '<ol>$&</ol>');
 
       // Paragraphs - split on double newlines but preserve code block markers
       html = html.split(/\n\n+/).map(block => {
