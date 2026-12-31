@@ -1438,7 +1438,7 @@
     const GEN = {
       hotkeys: {
         title: 'Hotkeys',
-        intro: `<p>Everything in Aegix starts from <kbd>Super</kbd>, the key usually printed with a Windows logo. Caps Lock works as Super too (and as Escape when tapped on its own), so the whole desktop runs from the home row.</p><p>The bindings live in <code>~/.local/src/dwm/config.h</code>. Change one, then run <code>sudo make install</code> in that folder and restart dwm from the system menu. Rows marked <em>not installed</em> launch a program a fresh install does not include yet.</p>`,
+        intro: `<p>Everything in Aegix starts from <kbd>Super</kbd>, the key usually printed with a Windows logo. It is also called Mod: Mod+R and Super+R are the same keys. Caps Lock works as Super too (and as Escape when tapped on its own), so the whole desktop runs from the home row.</p><p>The bindings live in <code>~/.local/src/dwm/config.h</code>. Change one, then run <code>sudo make install</code> in that folder and restart dwm from the system menu. Rows marked <em>not installed</em> launch a program a fresh install does not include yet.</p>`,
         render: d => {
           const kb = k => k.split(/( \/ | to |\+)/).map(t => t === '+' ? '+' : (t === ' / ' || t === ' to ') ? t : `<kbd>${esc(t)}</kbd>`).join('');
           return `<div class="keys">${d.hotkeys.map(([h, rows]) => `<section><h2>${esc(h)}</h2><table><tbody>${rows.map(r => `<tr${r[2] ? ' class="missing"' : ''}><td>${kb(r[0])}</td><td>${esc(r[1])}${r[2] ? ' <em>not installed</em>' : ''}</td></tr>`).join('')}</tbody></table></section>`).join('')}</div>`;
