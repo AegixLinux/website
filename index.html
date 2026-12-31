@@ -1306,7 +1306,7 @@
       }, []).join('\n');
 
       // Inline code (but not inside code block placeholders)
-      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      html = html.replace(/`([^`]+)`/g, (m, code) => '<code>' + code.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</code>');
 
       // Headers
       html = html.replace(/^#### (.+)$/gm, '<h4>$1</h4>');
